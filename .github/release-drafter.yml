@@ -3,25 +3,28 @@ tag-template: "v$RESOLVED_VERSION"
 
 categories:
   - title: Features
-    labels: [enhancement]
+    semver-increment: minor
+    when:
+      label: enhancement
   - title: Bug Fixes
-    labels: [bug]
+    when:
+      label: bug
   - title: Documentation
-    labels: [documentation]
+    when:
+      label: documentation
   - title: Dependencies
-    labels: [dependencies]
-
-exclude-labels: [skip-changelog]
+    when:
+      label: dependencies
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: major
+  - type: pre-exclude
+    when:
+      label: skip-changelog
 
 change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
 change-title-escapes: '\<*_&'
-
-version-resolver:
-  major:
-    labels: [major]
-  minor:
-    labels: [enhancement]
-  default: patch
 
 autolabeler:
   - label: documentation
